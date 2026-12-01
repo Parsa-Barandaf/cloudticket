@@ -455,7 +455,7 @@ export default function CustomerPortalView({
       </AnimatePresence>
 
       {/* CUSTOMER SIDEBAR */}
-      <aside className={`fixed lg:sticky lg:top-0 inset-y-0 right-0 z-40 bg-white dark:bg-slate-900 border-l border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between transition-all duration-300 ${
+      <aside className={`fixed inset-y-0 right-0 z-40 lg:sticky lg:inset-y-auto lg:top-0 lg:h-screen bg-white dark:bg-slate-900 border-l border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between transition-all duration-300 ${
         sidebarCollapsed ? 'w-20' : 'w-64'
       } ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}`}>
 
@@ -469,7 +469,7 @@ export default function CustomerPortalView({
         </button>
 
         {/* Sidebar Header */}
-        <div>
+        <div className="flex-1 overflow-y-auto min-h-0">
           <div className="p-4 border-b border-slate-100 dark:border-slate-800/80 flex items-center">
             <div className="flex items-center gap-3 overflow-hidden">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
@@ -563,7 +563,7 @@ export default function CustomerPortalView({
         </div>
 
         {/* Sidebar Footer: User Profile, Portal Switcher & Logout */}
-        <div className="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2 sticky bottom-5">
+        <div className="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
           {!sidebarCollapsed ? (
             <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800/60 flex items-center gap-2.5 text-right">
               <div className="w-9 h-9 rounded-full bg-brand-500 text-white font-black text-xs flex items-center justify-center shrink-0 shadow-md shadow-brand-500/20">
@@ -617,7 +617,7 @@ export default function CustomerPortalView({
         </header>
 
         {/* Dynamic Tab Body */}
-        <main className="p-6 flex-1 space-y-6">
+        <main className="p-6 flex-1 min-w-0 space-y-6">
           {activeTab === 'dashboard' && (
             <div className="space-y-6 max-w-7xl mx-auto w-full">
               {/* Welcome banner */}

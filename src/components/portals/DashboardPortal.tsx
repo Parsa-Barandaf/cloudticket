@@ -1034,7 +1034,7 @@ export default function DashboardPreview({ userEmail, onLogout, onSwitchPortalRo
       )}
 
       {/* GLOBAL HEADER BAR */}
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60 px-6 py-4 flex items-center justify-between" id="dashboard-header">
+      <header className="sticky top-0 z-40 md:h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60 px-6 py-4 flex items-center justify-between" id="dashboard-header">
         <div className="flex items-center gap-4">
           {/* Mobile Menu Trigger */}
           <button 
@@ -1195,7 +1195,7 @@ export default function DashboardPreview({ userEmail, onLogout, onSwitchPortalRo
         
         {/* FIXED RIGHT SIDEBAR NAVIGATION */}
         <aside 
-          className={`md:sticky md:top-0 fixed inset-y-0 right-0 z-30 bg-white dark:bg-slate-900 border-l border-slate-200/60 dark:border-slate-800/60 pt-20 pb-6 transform transition-all duration-300 ease-in-out md:translate-x-0 md:pt-6 flex flex-col ${
+          className={`md:sticky md:inset-y-auto md:top-20 md:h-[calc(100vh-5rem)] fixed inset-y-0 right-0 z-30 bg-white dark:bg-slate-900 border-l border-slate-200/60 dark:border-slate-800/60 pt-20 pb-6 transform transition-all duration-300 ease-in-out md:translate-x-0 md:pt-6 flex flex-col ${
             sidebarCollapsed ? 'md:w-20 md:px-2.5' : 'md:w-64 md:px-4'
           } w-64 px-4 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
           id="sidebar-navigation"
@@ -1437,7 +1437,7 @@ export default function DashboardPreview({ userEmail, onLogout, onSwitchPortalRo
         )}
 
         {/* MAIN WORKSPACE CONTENT */}
-        <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full">
+        <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full min-w-0">
           <AnimatePresence mode="wait">
             
             {/* TABS SWITCH ENGINE */}

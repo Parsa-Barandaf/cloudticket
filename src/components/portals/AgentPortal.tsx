@@ -792,7 +792,7 @@ export default function SupportAgentPortalView({
       </AnimatePresence>
 
       {/* GLOBAL HEADER BAR */}
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60 px-6 py-4 flex items-center justify-between" id="dashboard-header">
+      <header className="sticky top-0 z-40 md:h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60 px-6 py-4 flex items-center justify-between" id="dashboard-header">
         <div className="flex items-center gap-4">
           {/* Mobile Menu Trigger */}
           <button 
@@ -907,7 +907,7 @@ export default function SupportAgentPortalView({
         
         {/* FIXED RIGHT SIDEBAR NAVIGATION */}
         <aside 
-          className={`md:sticky md:top-0 fixed inset-y-0 right-0 z-30 bg-white dark:bg-slate-900 border-l border-slate-200/60 dark:border-slate-800/60 pt-20 pb-6 transform transition-all duration-300 ease-in-out md:translate-x-0 md:pt-6 ${
+          className={`md:sticky md:inset-y-auto md:top-20 md:h-[calc(100vh-5rem)] fixed inset-y-0 right-0 z-30 bg-white dark:bg-slate-900 border-l border-slate-200/60 dark:border-slate-800/60 pt-20 pb-6 transform transition-all duration-300 ease-in-out md:translate-x-0 md:pt-6 ${
             sidebarCollapsed ? 'md:w-20 md:px-2.5' : 'md:w-64 md:px-4'
           } w-64 px-4 ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'} flex flex-col justify-between`}
           id="sidebar-navigation"
@@ -921,7 +921,7 @@ export default function SupportAgentPortalView({
             {sidebarCollapsed ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
           </button>
 
-          <div>
+          <div className="flex-1 overflow-y-auto min-h-0">
             {/* Logo / Brand Area */}
             <div className={`flex items-center ${sidebarCollapsed ? 'justify-center mb-8' : 'gap-3 mb-8 px-2'}`}>
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
@@ -1080,7 +1080,7 @@ export default function SupportAgentPortalView({
           </div>
 
           {/* Sidebar Footer: User Profile & Logout */}
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2 sticky bottom-5">
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
             {!sidebarCollapsed ? (
               <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800/60 flex items-center gap-2.5 text-right">
                 <div className="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200 font-bold text-xs shrink-0">
@@ -1112,7 +1112,7 @@ export default function SupportAgentPortalView({
         </aside>
 
         {/* WORKSPACE MAIN BODY */}
-        <main className="p-6 flex-1 space-y-6 overflow-x-hidden">
+        <main className="p-6 flex-1 min-w-0 space-y-6 overflow-x-hidden">
           {fullConversationTicketId ? (() => {
             const convTicket = agentTickets.find(t => t.id === fullConversationTicketId) || activeTicket;
             if (!convTicket) return null;
